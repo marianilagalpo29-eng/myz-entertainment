@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYZ Entertainment</title>
+<style>
+body {
+  background: #24183f;
+  color: white;
+  font-family: monospace;
+  text-align: center;
+  padding: 25px 15px;
+}
+.container {
+  max-width: 420px;
+  margin: auto;
+  background: #49336e;
+  border: 4px solid #d5a6ff;
+  padding: 25px 18px;
+  border-radius: 15px;
+}
+h1 { color: #ffd6f4; font-size: 35px; }
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 10px 0;
+  border: 2px solid #d5a6ff;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #e99bd4;
+  color: #351d50;
+  font-weight: bold;
+  cursor: pointer;
+}
+#status {
+  color: #ffe0f5;
+  line-height: 1.7;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>💎 MYZ</h1>
+  <h2>ENTERTAINMENT</h2>
+  <p>IDOL MANAGEMENT SIMULATOR</p>
+  <hr>
+
+  <h3>ESTABLISH YOUR AGENCY</h3>
+
+  <p>CEO Name</p>
+  <input id="ceo" placeholder="Enter your CEO name">
+
+  <p>Entertainment Industry</p>
+  <select id="industry">
+    <option>K-pop + T-pop</option>
+    <option>K-pop</option>
+    <option>T-pop</option>
+  </select>
+
+  <button onclick="establish()">
+    ESTABLISH COMPANY
+  </button>
+
+  <p id="status">Your agency awaits!</p>
+</div>
+
+<script>
+function establish() {
+  const ceo = document.getElementById("ceo").value.trim();
+  const industry = document.getElementById("industry").value;
+  const status = document.getElementById("status");
+
+  if (!ceo) {
+    status.innerText = "Please enter your CEO name!";
+    return;
+  }
+
+  status.innerHTML =
+    "🎉 COMPANY ESTABLISHED!<br><br>" +
+    "Welcome, CEO " + ceo + "!<br>" +
+    "Agency: MYZ Entertainment<br>" +
+    "Industry: " + industry + "<br><br>" +
+    "Your idol journey begins now! 💎";
+}
+</script>
+
+</body>
+</html>
